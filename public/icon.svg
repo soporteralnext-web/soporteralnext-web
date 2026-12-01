@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ralnext-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7ce8ff" />
+      <stop offset="0.55" stop-color="#2dd4ee" />
+      <stop offset="1" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#04070d" />
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="url(#ralnext-grad)" stroke-opacity="0.45" stroke-width="1.5" />
+  <g fill="none" stroke="url(#ralnext-grad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 22 14 32l10 10" />
+    <path d="M40 22l10 10-10 10" />
+    <path d="M35 17.5 29 46.5" />
+  </g>
+</svg>

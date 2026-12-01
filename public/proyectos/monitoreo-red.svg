@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="60" y1="0" x2="740" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0a1020" />
+      <stop offset="1" stop-color="#071a24" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.1" r="0.7">
+      <stop stop-color="#2dd4ee" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#2dd4ee" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="140" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2dd4ee" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#2dd4ee" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#9db0cf" stroke-opacity="0.07" />
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)" />
+  <rect width="800" height="500" fill="url(#grid)" />
+  <rect width="800" height="500" fill="url(#glow)" />
+
+  <g>
+    <rect x="88" y="90" width="624" height="330" rx="20" fill="#081826" stroke="#2dd4ee" stroke-opacity="0.22" />
+    <path d="M88 136h624" stroke="#2dd4ee" stroke-opacity="0.14" />
+    <circle cx="118" cy="113" r="5" fill="#2dd4ee" opacity="0.8" />
+    <rect x="140" y="108" width="120" height="10" rx="5" fill="#9db0cf" opacity="0.2" />
+    <g>
+      <path d="M584 384H216l74-140 74 80 60-46 160 106z" fill="url(#area)" />
+      <path d="M216 384l74-140 74 80 60-46 160 106" fill="none" stroke="#2dd4ee" stroke-opacity="0.7" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="290" cy="244" r="6" fill="#7ce8ff" />
+      <circle cx="364" cy="324" r="6" fill="#7ce8ff" />
+      <circle cx="424" cy="278" r="6" fill="#7ce8ff" />
+      <path d="M584 384H216" stroke="#9db0cf" stroke-opacity="0.2" />
+    </g>
+    <g fill="none" stroke="#2dd4ee" stroke-opacity="0.3" stroke-dasharray="3 6">
+      <path d="M216 190h160M216 214h110M216 238h130" />
+    </g>
+    <rect x="560" y="166" width="110" height="72" rx="10" fill="#0a1e2c" stroke="#2dd4ee" stroke-opacity="0.3" />
+    <path d="M576 200l16-20 14 12 16-22" stroke="#7ce8ff" stroke-opacity="0.8" stroke-width="2.5" fill="none" />
+    <circle cx="622" cy="170" r="4" fill="#2dd4ee" />
+  </g>
+
+  <g>
+    <path d="M120 452h560" stroke="#9db0cf" stroke-opacity="0.14" stroke-linecap="round" />
+    <circle cx="164" cy="440" r="8" fill="none" stroke="#f5c264" stroke-opacity="0.6" stroke-width="2" />
+    <path d="M170 446l12 12" stroke="#f5c264" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>
