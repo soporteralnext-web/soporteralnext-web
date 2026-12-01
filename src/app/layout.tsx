@@ -57,10 +57,6 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false, address: false, email: false },
   manifest: '/manifest.webmanifest',
-  icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-    shortcut: ['/icon.svg'],
-  },
 };
 
 export const viewport: Viewport = {

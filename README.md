@@ -137,10 +137,12 @@ src/
     schema.ts             JSON-LD (ProfessionalService, WebSite, Service, FAQ, Breadcrumb)
     page-metadata.ts      Metadatos por página
 public/
+  brand/                  Logo oficial (marca y lockup con transparencia)
   proyectos/*.svg         Portadas del portafolio
   icons/                  Iconos PNG de la PWA
   og.png                  Imagen Open Graph (1200×630)
   _headers                Cabeceras de seguridad y caché para Cloudflare Pages
+assets/brand/             Archivo original del logotipo (fuera del despliegue)
 scripts/
   check-env.mjs           Guardia de claves secretas (prebuild)
   preview.mjs             Servidor estático local sin dependencias
@@ -157,7 +159,8 @@ supabase/migrations/      SQL de tabla, restricciones y RLS
 | Proyectos del portafolio | `src/lib/projects.ts` (+ portada SVG en `public/proyectos/`) |
 | Preguntas de la home | `src/lib/faqs.ts` |
 | Paleta y tipografía | bloque `@theme` de `src/app/globals.css` |
-| Imagen social e iconos | `python scripts/generate-og.py` (Pillow) |
+| Logotipo | `public/brand/` (marca y lockup) + `src/components/brand/logo.tsx` |
+| Imagen social e iconos | `python scripts/generate-og.py` (Pillow; usa la marca oficial) |
 
 El correo `contacto@ralnext.com` es un **valor de ejemplo**: cámbialo antes de publicar.
 
@@ -210,7 +213,7 @@ npx wrangler pages deploy out --project-name=ralnext
 | --- | --- |
 | `npx tsc --noEmit` | ✅ sin errores |
 | `npm run lint` | ✅ sin errores ni advertencias |
-| `npm run build` | ✅ 15 páginas estáticas, exportación a `out/` (≈2,5 MB) |
+| `npm run build` | ✅ 16 rutas estáticas, exportación a `out/` (≈2,8 MB) |
 | Navegador real (Chrome headless + Playwright) | ✅ **175/175** comprobaciones |
 | Anchos probados | 320, 390, 768 y 1280 px en `/`, `/servicios`, detalle de servicio, `/proyectos`, `/contacto`, `/privacidad` |
 | Desbordamiento horizontal | ✅ ninguno en 320 px (ni en el resto) |

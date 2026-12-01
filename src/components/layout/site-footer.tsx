@@ -1,6 +1,5 @@
 import Link from 'next/link';
 
-import { Logo } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button';
 import { ClockIcon, MailIcon, MapPinIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { SERVICES } from '@/lib/services';
@@ -19,8 +18,18 @@ export function SiteFooter() {
       <div className="container-page py-14 sm:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr_1.2fr]">
           <div className="min-w-0">
-            <Logo />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">
+            <Link href="/" aria-label="Ralnext, ir al inicio" className="inline-block">
+              <img
+                src="/brand/ralnext-lockup.png"
+                alt="Ralnext — desarrollo de software y soluciones tecnológicas"
+                width={760}
+                height={373}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-[260px] max-w-full"
+              />
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist">
               Software a medida, soporte técnico e infraestructura TI, y seguridad electrónica
               para negocios de Charallave y los Valles del Tuy.
             </p>

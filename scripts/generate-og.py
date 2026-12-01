@@ -83,28 +83,18 @@ def build_og() -> None:
 
     draw = ImageDraw.Draw(image)
 
-    # Marca
-    mark_x, mark_y, mark_size = 80, 74, 76
-    draw.rounded_rectangle(
-        [mark_x, mark_y, mark_x + mark_size, mark_y + mark_size],
-        radius=18,
-        fill=(10, 18, 32, 255),
-        outline=(45, 212, 238, 110),
-        width=2,
-    )
-    code_font = font(MONO, 34)
-    code_text = "</>"
-    code_w = draw.textlength(code_text, font=code_font)
-    draw.text(
-        (mark_x + (mark_size - code_w) / 2, mark_y + 17),
-        code_text,
-        font=code_font,
-        fill=AQUA_LIGHT,
-    )
+    # Marca oficial (PNG transparente extraído del logotipo)
+    mark = Image.open(PUBLIC / "brand" / "ralnext-mark.png").convert("RGBA")
+    mark_x, mark_y, mark_height = 78, 76, 82
+    mark_width = round(mark.width * mark_height / mark.height)
+    mark = mark.resize((mark_width, mark_height), Image.Resampling.LANCZOS)
+    image.alpha_composite(mark, (mark_x, mark_y))
 
-    draw.text((mark_x + mark_size + 18, mark_y + 2), "ralnext", font=font(BOLD, 40), fill=CLOUD)
+    draw = ImageDraw.Draw(image)
+    text_x = mark_x + mark_width + 20
+    draw.text((text_x, mark_y + 2), "ralnext", font=font(BOLD, 40), fill=CLOUD)
     draw.text(
-        (mark_x + mark_size + 20, mark_y + 52),
+        (text_x + 2, mark_y + 54),
         "software</>leon",
         font=font(MONO, 17),
         fill=MIST,
@@ -138,30 +128,6 @@ def build_og() -> None:
     print("public/og.png")
 
 
-def code_mark_mask(size: int) -> Image.Image:
-    """Mismo glifo `</>` que src/app/icon.svg, dibujado sobre una máscara."""
-    scale = size / 64
-    mask = Image.new("L", (size, size), 0)
-    draw = ImageDraw.Draw(mask)
-    stroke = max(2, round(4.2 * scale))
-
-    def point(x: float, y: float) -> tuple[float, float]:
-        return (x * scale, y * scale)
-
-    left = [point(24, 22), point(14, 32), point(24, 42)]
-    right = [point(40, 22), point(50, 32), point(40, 42)]
-    slash = [point(35, 17.5), point(29, 46.5)]
-
-    draw.line(left, fill=255, width=stroke, joint="curve")
-    draw.line(right, fill=255, width=stroke, joint="curve")
-    draw.line(slash, fill=255, width=stroke)
-
-    radius = stroke / 2
-    for x, y in [*left, *right, *slash]:
-        draw.ellipse([x - radius, y - radius, x + radius, y + radius], fill=255)
-    return mask
-
-
 def build_icon(size: int) -> Image.Image:
     image = Image.new("RGBA", (size, size), (*INK, 255))
     radius = round(size * 0.235)
@@ -169,25 +135,33 @@ def build_icon(size: int) -> Image.Image:
     draw.rounded_rectangle(
         [0, 0, size - 1, size - 1],
         radius=radius,
-        outline=(45, 212, 238, 110),
-        width=max(1, round(size * 0.014)),
+        outline=(45, 212, 238, 70),
+        width=max(1, round(size * 0.007)),
     )
 
-    mark = code_mark_mask(size)
-    gradient = horizontal_gradient(size, size, AQUA_LIGHT, AZURE).convert("RGBA")
-    image.alpha_composite(Image.composite(gradient, Image.new("RGBA", (size, size), (0, 0, 0, 0)), mark))
+    mark = Image.open(PUBLIC / "brand" / "ralnext-mark.png").convert("RGBA")
+    target_w = round(size * 0.66)
+    target_h = round(target_w * mark.height / mark.width)
+    mark = mark.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    image.alpha_composite(mark, ((size - target_w) // 2, (size - target_h) // 2))
     return image
 
 
 def build_icons() -> None:
     out = PUBLIC / "icons"
     out.mkdir(parents=True, exist_ok=True)
+    app_dir = ROOT / "src" / "app"
     master = build_icon(1024)
+    master.resize((512, 512), Image.Resampling.LANCZOS).save(app_dir / "icon.png", optimize=True)
+    master.resize((180, 180), Image.Resampling.LANCZOS).save(
+        app_dir / "apple-icon.png", optimize=True
+    )
     for size in (192, 512):
         master.resize((size, size), Image.Resampling.LANCZOS).save(
             out / f"icon-{size}.png", optimize=True
         )
         print(f"public/icons/icon-{size}.png")
+    print("src/app/icon.png, src/app/apple-icon.png")
 
 
 if __name__ == "__main__":

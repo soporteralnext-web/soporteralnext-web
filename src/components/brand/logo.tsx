@@ -12,14 +12,15 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-aqua-400/25 bg-gradient-to-br from-aqua-400/15 via-ink-900 to-azure-500/20">
-        <span
-          aria-hidden="true"
-          className="font-mono text-[13px] font-bold tracking-tighter text-aqua-300"
-        >
-          &lt;/&gt;
-        </span>
-      </span>
+      <img
+        src="/brand/ralnext-mark.png"
+        alt=""
+        width={256}
+        height={198}
+        loading="eager"
+        decoding="async"
+        className="h-9 w-auto shrink-0 sm:h-10"
+      />
       <span className="flex min-w-0 flex-col leading-none">
         <span className="text-[17px] font-semibold tracking-tight text-cloud">ralnext</span>
         <span className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.2em] text-mist">
