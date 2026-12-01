@@ -6,7 +6,6 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="Ralnext, ir al inicio"
       className={cn(
         'group inline-flex min-w-0 items-center gap-2.5 rounded-xl py-1 pr-1 transition-opacity hover:opacity-90',
         className,
@@ -27,6 +26,7 @@ export function Logo({ className }: { className?: string }) {
           software&lt;/&gt;leon
         </span>
       </span>
+      <span className="sr-only">— ir al inicio</span>
     </Link>
   );
 }

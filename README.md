@@ -219,6 +219,8 @@ npx wrangler pages deploy out --project-name=ralnext
 | Desbordamiento horizontal | ✅ ninguno en 320 px (ni en el resto) |
 | Formulario vacío / inválido | ✅ 4 errores por campo, foco en el primero, datos conservados |
 | Fallo o ausencia de Supabase | ✅ aviso claro + enlace de WhatsApp con nombre, teléfono normalizado, servicio y detalle |
+| Flujo con Supabase configurado (API interceptada) | ✅ **30/30**: payload, cabeceras, éxito, RLS 42501, red caída, offline, doble envío y honeypot |
+| Accesibilidad (axe-core, WCAG 2.1 A/AA) | ✅ **0 violaciones** en 12 vistas (6 rutas × 390 y 1280 px) |
 | Menú móvil | ✅ abre, `aria-expanded`, cierra con Escape |
 | Metadatos / JSON-LD | ✅ `lang="es-VE"`, canonical, OG/Twitter, `ProfessionalService`, `WebSite`, `FAQPage` |
 | Enlaces internos | ✅ todos responden < 400 |
@@ -227,12 +229,12 @@ npx wrangler pages deploy out --project-name=ralnext
 
 No verificado por falta de credenciales/acceso en este entorno:
 
-- Inserción real en Supabase (no había clave publicable): requiere configurar la clave y enviar
-  el formulario una vez.
-- Prueba del flujo con la base de datos caída en producción (el fallback sí se probó sin
-  Supabase configurado y con error simulado a nivel de cliente).
-- Auditoría de contraste con axe/Lighthouse y prueba en dispositivos físicos.
-- Renderizado en Safari/Firefox (se validó con Chrome).
+- Inserción real contra el proyecto Supabase (no había clave publicable): el flujo completo se
+  verificó con una compilación de prueba y la API interceptada, incluida RLS, red caída y modo
+  offline. Falta la prueba final con la base de datos real.
+- Prueba en dispositivos físicos y renderizado en Safari/Firefox (se validó con Chrome).
+- Lighthouse no se ejecutó; la accesibilidad se cubrió con axe-core y no quedan violaciones
+  graves/críticas.
 
 ## 10. Riesgos y pendientes antes de publicar
 

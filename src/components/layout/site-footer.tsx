@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="container-page py-14 sm:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr_1.2fr]">
           <div className="min-w-0">
-            <Link href="/" aria-label="Ralnext, ir al inicio" className="inline-block">
+            <Link href="/" className="inline-block">
               <img
                 src="/brand/ralnext-lockup.png"
                 alt="Ralnext — desarrollo de software y soluciones tecnológicas"

@@ -160,7 +160,7 @@ export async function submitContactRequest(payload: ContactPayload): Promise<Con
 
   try {
     const client = await withTimeout(pendingClient, 12_000);
-    const { error } = await withTimeout(
+    const { error, status } = await withTimeout(
       client.from('solicitudes_contacto').insert({
         nombre_cliente: payload.nombre_cliente,
         telefono_whatsapp: payload.telefono_whatsapp,
@@ -177,6 +177,10 @@ export async function submitContactRequest(payload: ContactPayload): Promise<Con
     // El detalle técnico queda en la consola del navegador; al usuario solo se
     // le muestra un mensaje accionable.
     console.error('[Ralnext] Error al insertar la solicitud:', error.code, error.message);
+
+    // postgrest-js convierte un fallo de fetch (red caída, DNS, CORS) en un
+    // error con status 0 en lugar de rechazar la promesa.
+    if (status === 0) return failure('network');
 
     switch (error.code) {
       case '42501':

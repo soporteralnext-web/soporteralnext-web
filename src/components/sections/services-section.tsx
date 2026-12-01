@@ -33,7 +33,7 @@ export function ServiceCard({ service }: { service: Service }) {
         >
           <Icon className="size-5" />
         </span>
-        <span className="font-mono text-[11px] text-line-strong" aria-hidden="true">
+        <span className="font-mono text-[11px] text-mist" aria-hidden="true">
           / {service.index}
         </span>
       </div>
