@@ -63,6 +63,15 @@ export function ServerIcon({ className = 'size-5', ...props }: IconProps) {
   );
 }
 
+export function WifiIcon({ className = 'size-5', ...props }: IconProps) {
+  return (
+    <svg {...strokeDefaults} className={className} {...props}>
+      <path d="M2.5 8.5a15 15 0 0 1 19 0M5.5 12a10 10 0 0 1 13 0M9 15.5a4.5 4.5 0 0 1 6 0" />
+      <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function CameraIcon({ className = 'size-5', ...props }: IconProps) {
   return (
     <svg {...strokeDefaults} className={className} {...props}>
