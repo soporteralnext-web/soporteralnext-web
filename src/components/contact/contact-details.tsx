@@ -110,7 +110,7 @@ export function ContactDetails() {
           Cobertura total
         </p>
         <p className="mt-2.5 text-sm text-mist-strong">
-          A nivel nacional e internacional en modo remoto.
+          A Nivel Nacional e Internacional en Modo Remoto.
         </p>
       </div>
     </div>
