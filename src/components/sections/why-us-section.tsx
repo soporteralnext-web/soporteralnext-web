@@ -1,5 +1,6 @@
 import { MapPinIcon, MessageIcon, ShieldCheckIcon, ZapIcon } from '@/components/ui/icons';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { SITE } from '@/lib/site';
 
 const REASONS = [
   {
@@ -53,7 +54,7 @@ export function WhyUsSection() {
                 decimos antes de cobrarlo.
               </p>
               <p className="mt-4 font-mono text-xs text-aqua-300">
-                {`// software</>leon · Charallave, VE`}
+                {`// ${SITE.alias} · Charallave, VE`}
               </p>
             </div>
           </div>

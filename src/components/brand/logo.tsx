@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { SITE } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 export function Logo({ className }: { className?: string }) {
@@ -23,8 +24,8 @@ export function Logo({ className }: { className?: string }) {
       />
       <span className="flex min-w-0 flex-col leading-none">
         <span className="text-[17px] font-semibold tracking-tight text-cloud">ralnext</span>
-        <span className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.2em] text-mist">
-          software&lt;/&gt;leon
+        <span className="mt-1 font-mono text-[9px] leading-tight tracking-[0.12em] text-mist">
+          {SITE.alias}
         </span>
       </span>
       <span className="sr-only">— ir al inicio</span>
