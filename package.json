@@ -2,7 +2,7 @@
   "name": "ralnext-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Sitio web corporativo de Ralnext (SOFTWARE </> SOLUCIONES TECNOLOGICAS): software a medida, soporte TI y CCTV en Charallave, Venezuela.",
+  "description": "Sitio web corporativo de Ralnext (SOFTWARE </> Y SOLUCIONES TECNOLÓGICAS): software a medida, soporte TI y CCTV en Charallave, Venezuela.",
   "engines": {
     "node": ">=20.9.0"
   },

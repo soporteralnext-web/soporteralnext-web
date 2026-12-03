@@ -1,4 +1,4 @@
-# Ralnext — SOFTWARE &lt;/&gt; SOLUCIONES TECNOLOGICAS
+# Ralnext — SOFTWARE &lt;/&gt; Y SOLUCIONES TECNOLÓGICAS
 
 Sitio web corporativo de **Ralnext** para Charallave, Valles del Tuy y Miranda, Venezuela.
 Presenta tres líneas de servicio —desarrollo de software y automatización, soporte técnico e

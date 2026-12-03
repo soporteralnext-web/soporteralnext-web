@@ -41,7 +41,7 @@ const siteUrl = normalizeSiteUrl(readEnv(process.env.NEXT_PUBLIC_SITE_URL, DEFAU
 
 export const SITE = {
   name: 'Ralnext',
-  alias: 'SOFTWARE </> SOLUCIONES TECNOLOGICAS',
+  alias: 'SOFTWARE </> Y SOLUCIONES TECNOLÓGICAS',
   url: siteUrl,
   lang: 'es-VE',
   locale: 'es_VE',
