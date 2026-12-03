@@ -1,11 +1,12 @@
 /* eslint-disable no-undef */
 /**
- * Servidor estático mínimo (sin dependencias) para revisar `out/` en local:
+ * Servidor estático con soporte gzip opcional para simular compresión en local:
  *   npm run build && npm run preview
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const ROOT = resolve(process.argv[2] ?? 'out');
 const PORT = Number(process.env.PORT ?? 4173);
@@ -61,11 +62,28 @@ const server = createServer(async (request, response) => {
 
     const body = await readFile(file);
     const notFound = file.endsWith('404.html');
-    response.writeHead(notFound ? 404 : 200, {
-      'Content-Type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
-      'Cache-Control': 'no-cache',
-    });
-    response.end(body);
+    const ext = extname(file).toLowerCase();
+    const contentType = MIME[ext] ?? 'application/octet-stream';
+    const acceptEncoding = request.headers['accept-encoding'] ?? '';
+
+    const isCompressible = /text|javascript|json|xml|manifest/.test(contentType);
+
+    if (isCompressible && acceptEncoding.includes('gzip')) {
+      response.writeHead(notFound ? 404 : 200, {
+        'Content-Type': contentType,
+        'Content-Encoding': 'gzip',
+        'Cache-Control': 'no-cache',
+      });
+      const gzip = createGzip();
+      gzip.pipe(response);
+      gzip.end(body);
+    } else {
+      response.writeHead(notFound ? 404 : 200, {
+        'Content-Type': contentType,
+        'Cache-Control': 'no-cache',
+      });
+      response.end(body);
+    }
   } catch (error) {
     console.error(error);
     response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

@@ -144,7 +144,7 @@ export function QuoteForm() {
             <CheckCircleIcon className="size-6" />
           </span>
           <div>
-            <h3 className="text-xl font-semibold text-cloud">Solicitud recibida</h3>
+            <h2 className="text-xl font-semibold text-cloud">Solicitud recibida</h2>
             <p className="mt-2 text-sm leading-relaxed text-mist">
               {payload
                 ? `Gracias, ${payload.nombre_cliente}. ${
@@ -208,9 +208,9 @@ export function QuoteForm() {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="eyebrow">Cotización</p>
-          <h3 className="mt-2 text-xl font-semibold tracking-tight text-cloud">
+          <h2 className="mt-2 text-xl font-semibold tracking-tight text-cloud">
             Cuéntanos qué necesitas
-          </h3>
+          </h2>
           <p className="mt-1.5 text-sm text-mist">
             Completa los datos y te respondemos por WhatsApp.
           </p>

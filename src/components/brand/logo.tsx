@@ -12,11 +12,12 @@ export function Logo({ className }: { className?: string }) {
       )}
     >
       <img
-        src="/brand/ralnext-mark.png"
+        src="/brand/ralnext-mark-128.png"
         alt=""
-        width={256}
-        height={198}
+        width={128}
+        height={99}
         loading="eager"
+        fetchPriority="high"
         decoding="async"
         className="h-9 w-auto shrink-0 sm:h-10"
       />
