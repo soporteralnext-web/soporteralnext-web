@@ -1,3 +1,4 @@
+import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { ButtonLink } from '@/components/ui/button';
 import { CheckIcon, MapPinIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { SITE } from '@/lib/site';
@@ -72,7 +73,7 @@ export function Hero() {
               <WhatsAppIcon className="size-4 shrink-0 text-emerald-400" />
               <span>Escríbenos por WhatsApp</span>
               <span className="hidden font-mono text-xs text-mist-strong sm:inline">
-                {SITE.contact.whatsapp.display}
+                <WhatsAppNumber />
               </span>
             </a>
 

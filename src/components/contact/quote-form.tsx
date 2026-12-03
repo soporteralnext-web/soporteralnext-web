@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useId, useRef, useState, type FormEvent } from 'react';
 
+import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { buttonClass } from '@/components/ui/button';
 import {
   AlertIcon,
@@ -23,7 +24,6 @@ import {
   type ContactFormValues,
   type ContactPayload,
 } from '@/lib/contact-schema';
-import { SITE } from '@/lib/site';
 import { submitContactRequest } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 import { buildWhatsAppUrlForPayload } from '@/lib/whatsapp';
@@ -473,7 +473,7 @@ export function QuoteForm() {
         <p className="mt-2 text-center text-[11px] text-mist">
           ¿Prefieres WhatsApp?{' '}
           <span className="whitespace-nowrap text-mist-strong">
-            {SITE.contact.whatsapp.display}
+            <WhatsAppNumber />
           </span>
         </p>
       </div>

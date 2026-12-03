@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { ButtonLink } from '@/components/ui/button';
 import { ClockIcon, MailIcon, MapPinIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { SERVICES } from '@/lib/services';
@@ -41,7 +42,7 @@ export function SiteFooter() {
               className="mt-5"
             >
               <WhatsAppIcon className="size-[18px]" />
-              {SITE.contact.whatsapp.display}
+              <WhatsAppNumber />
             </ButtonLink>
           </div>
 

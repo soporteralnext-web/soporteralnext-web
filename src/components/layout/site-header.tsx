@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import { Logo } from '@/components/brand/logo';
+import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { ButtonLink } from '@/components/ui/button';
 import { ArrowRightIcon, CloseIcon, MenuIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { NAV_LINKS, SITE } from '@/lib/site';
@@ -125,7 +126,7 @@ export function SiteHeader() {
               </ButtonLink>
               <ButtonLink href={WHATSAPP_HREF} external variant="whatsapp" size="md">
                 <WhatsAppIcon className="size-[18px]" />
-                WhatsApp {SITE.contact.whatsapp.display}
+                WhatsApp <WhatsAppNumber />
               </ButtonLink>
             </div>
 

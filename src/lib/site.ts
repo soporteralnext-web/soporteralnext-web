@@ -5,6 +5,7 @@ const DEFAULT_SITE_URL = 'https://ralnext.pages.dev';
  * Número de contacto: +58 416-5237255.
  */
 const DEFAULT_WHATSAPP = '584165237255';
+const VENEZUELAN_NUMBER = /^58(\d{3})(\d{7})$/;
 
 function readEnv(value: string | undefined, fallback: string): string {
   const trimmed = value?.trim();
@@ -21,11 +22,12 @@ function normalizeSiteUrl(value: string): string {
   }
 }
 
-/** Presenta un número venezolano como `🇻🇪 0412-0000000`; deja otros formatos intactos. */
+/** Presenta un número venezolano como `0412-0000000`. */
 export function formatWhatsAppDisplay(digits: string): string {
   const clean = digits.replace(/\D/g, '');
-  if (clean.startsWith('58') && clean.length === 12) {
-    return `🇻🇪 0${clean.slice(2, 5)}-${clean.slice(5)}`;
+  const venezuelan = VENEZUELAN_NUMBER.exec(clean);
+  if (venezuelan) {
+    return `0${venezuelan[1]}-${venezuelan[2]}`;
   }
   return clean ? `+${clean}` : '';
 }
@@ -80,6 +82,7 @@ export const SITE = {
     whatsapp: {
       digits: whatsappDigits,
       display: formatWhatsAppDisplay(whatsappDigits),
+      isVenezuelan: VENEZUELAN_NUMBER.test(whatsappDigits),
     },
     /** Correo de ejemplo: cámbialo en este archivo antes de publicar. */
     email: 'contacto@ralnext.com',

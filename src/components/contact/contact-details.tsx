@@ -1,3 +1,4 @@
+import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { ClockIcon, MailIcon, MapPinIcon, WhatsAppIcon } from '@/components/ui/icons';
 import { SITE } from '@/lib/site';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -32,7 +33,7 @@ export function ContactDetails() {
             WhatsApp
           </span>
           <span className="mt-1 block text-sm font-medium text-cloud">
-            {SITE.contact.whatsapp.display}
+            <WhatsAppNumber />
           </span>
           <span className="mt-0.5 block text-xs text-mist">
             Canal directo para cotizaciones y soporte.

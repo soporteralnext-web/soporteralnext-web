@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { PageHeader } from '@/components/layout/page-header';
 import { ButtonLink } from '@/components/ui/button';
 import { WhatsAppIcon } from '@/components/ui/icons';
@@ -45,7 +46,7 @@ export default function PrivacidadPage() {
               <p className="mt-3 text-sm leading-relaxed text-mist">
                 {SITE.name} — {SITE.alias}, con atención en {SITE.location.locality},{' '}
                 {SITE.location.region}, {SITE.location.countryName}. Puedes contactarnos por
-                WhatsApp al {SITE.contact.whatsapp.display} o por correo a{' '}
+                WhatsApp al <WhatsAppNumber /> o por correo a{' '}
                 <a
                   href={`mailto:${SITE.contact.email}`}
                   className="text-aqua-300 underline underline-offset-2"
