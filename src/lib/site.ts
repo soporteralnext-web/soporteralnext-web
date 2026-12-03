@@ -21,11 +21,11 @@ function normalizeSiteUrl(value: string): string {
   }
 }
 
-/** Presenta un número venezolano como `+58 412-0000000`; deja otros formatos intactos. */
+/** Presenta un número venezolano como `🇻🇪 0412-0000000`; deja otros formatos intactos. */
 export function formatWhatsAppDisplay(digits: string): string {
   const clean = digits.replace(/\D/g, '');
   if (clean.startsWith('58') && clean.length === 12) {
-    return `+58 ${clean.slice(2, 5)}-${clean.slice(5)}`;
+    return `🇻🇪 0${clean.slice(2, 5)}-${clean.slice(5)}`;
   }
   return clean ? `+${clean}` : '';
 }
