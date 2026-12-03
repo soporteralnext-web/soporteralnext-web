@@ -1,8 +1,10 @@
 'use client';
 
+import type { CountryCode } from 'libphonenumber-js/min';
 import Link from 'next/link';
 import { useId, useRef, useState, type FormEvent } from 'react';
 
+import { PhoneCountrySelect } from '@/components/contact/phone-country-select';
 import { WhatsAppNumber } from '@/components/contact/whatsapp-number';
 import { buttonClass } from '@/components/ui/button';
 import {
@@ -15,6 +17,7 @@ import {
 } from '@/components/ui/icons';
 import {
   CONTACT_LIMITS,
+  DEFAULT_PHONE_COUNTRY,
   EMPTY_CONTACT_FORM,
   SERVICE_CATEGORY_OPTIONS,
   getServiceCategoryLabel,
@@ -49,6 +52,7 @@ export function QuoteForm() {
   const errorId = (field: ContactField) => `${uid}-${field}-error`;
 
   const [values, setValues] = useState<ContactFormValues>(EMPTY_CONTACT_FORM);
+  const [phoneCountry, setPhoneCountry] = useState<CountryCode>(DEFAULT_PHONE_COUNTRY);
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<FormStatus>('idle');
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -87,6 +91,7 @@ export function QuoteForm() {
 
   function resetForm() {
     setValues(EMPTY_CONTACT_FORM);
+    setPhoneCountry(DEFAULT_PHONE_COUNTRY);
     setErrors({});
     setStatus('idle');
     setFeedback(null);
@@ -107,7 +112,7 @@ export function QuoteForm() {
       return;
     }
 
-    const validation = validateContactForm(values);
+    const validation = validateContactForm(values, phoneCountry);
     if (!validation.ok) {
       setErrors(validation.errors);
       setStatus('idle');
@@ -250,27 +255,32 @@ export function QuoteForm() {
           <label htmlFor={fieldId('telefono_whatsapp')} className="block text-[13px] font-medium text-cloud">
             WhatsApp <span className="text-aqua-300">*</span>
           </label>
-          <input
-            id={fieldId('telefono_whatsapp')}
-            name="telefono_whatsapp"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            required
-            maxLength={CONTACT_LIMITS.telefono.maxLength}
-            value={values.telefono_whatsapp}
-            onChange={(event) => updateField('telefono_whatsapp', event.target.value)}
-            aria-invalid={Boolean(errors.telefono_whatsapp)}
-            aria-describedby={
-              errors.telefono_whatsapp ? errorId('telefono_whatsapp') : undefined
-            }
-            placeholder="Ej. +58 412 1234567"
-            className={cn(
-              INPUT_BASE,
-              errors.telefono_whatsapp ? INPUT_INVALID : INPUT_NORMAL,
-              'mt-1.5',
-            )}
-          />
+          <div className="mt-1.5 flex gap-2">
+            <PhoneCountrySelect
+              country={phoneCountry}
+              onChange={(country) => {
+                setPhoneCountry(country);
+                updateField('telefono_whatsapp', values.telefono_whatsapp);
+              }}
+            />
+            <input
+              id={fieldId('telefono_whatsapp')}
+              name="telefono_whatsapp"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              required
+              maxLength={CONTACT_LIMITS.telefono.maxLength}
+              value={values.telefono_whatsapp}
+              onChange={(event) => updateField('telefono_whatsapp', event.target.value)}
+              aria-invalid={Boolean(errors.telefono_whatsapp)}
+              aria-describedby={
+                errors.telefono_whatsapp ? errorId('telefono_whatsapp') : undefined
+              }
+              placeholder={phoneCountry === DEFAULT_PHONE_COUNTRY ? '0412-1234567' : 'Número nacional'}
+              className={cn(INPUT_BASE, errors.telefono_whatsapp ? INPUT_INVALID : INPUT_NORMAL)}
+            />
+          </div>
           {errors.telefono_whatsapp ? (
             <p
               id={errorId('telefono_whatsapp')}

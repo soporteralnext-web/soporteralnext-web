@@ -1,10 +1,11 @@
 /**
  * Esquema de validación del formulario de cotización y del registro en
  * `public.solicitudes_contacto`.
- *
- * Sin dependencias externas: se ejecuta tanto en el navegador (feedback
- * inmediato) como en las pruebas, con el mismo resultado en ambos lados.
  */
+
+import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min';
+
+export const DEFAULT_PHONE_COUNTRY = 'VE';
 
 export const SERVICE_CATEGORIES = [
   'desarrollo-software',
@@ -50,7 +51,7 @@ export function isServiceCategory(value: unknown): value is ServiceCategory {
 
 export const CONTACT_LIMITS = {
   nombre: { min: 3, max: 80 },
-  telefono: { minDigits: 7, maxDigits: 15, maxLength: 24 },
+  telefono: { maxLength: 24 },
   email: { maxLength: 120 },
   descripcion: { min: 20, max: 1200 },
 } as const;
@@ -97,20 +98,11 @@ export function normalizeWhitespace(value: string): string {
   return value.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-/**
- * Normaliza teléfonos venezolanos escritos en formato local:
- * `0412-1234567`, `4121234567` y `+58 412 1234567` producen `+584121234567`.
- * Los números de otros países se conservan tal como se escribieron.
- */
-export function normalizePhone(value: string): string {
-  const raw = value.trim();
-  const digits = raw.replace(/\D/g, '');
-  if (!digits) return '';
-
-  if (digits.startsWith('58') && digits.length >= 11) return `+${digits}`;
-  if (digits.startsWith('0') && digits.length === 11) return `+58${digits.slice(1)}`;
-  if (digits.length === 10 && /^[24]/.test(digits)) return `+58${digits}`;
-  return `+${digits}`;
+/** Interpreta el formato local según el país y admite números pegados con prefijo. */
+export function normalizePhone(value: string, country: CountryCode = DEFAULT_PHONE_COUNTRY): string {
+  const phone = parsePhoneNumberFromString(value.trim(), { defaultCountry: country, extract: false });
+  if (!phone?.isPossible() || phone.ext || !/^\+\d{7,15}$/.test(phone.number)) return '';
+  return phone.number;
 }
 
 export function phoneDigits(value: string): string {
@@ -128,7 +120,10 @@ export function isValidEmail(value: string): boolean {
  * Valida y normaliza el formulario completo. Devuelve todos los errores a la
  * vez para que la interfaz pueda señalarlos por campo.
  */
-export function validateContactForm(values: ContactFormValues): ContactValidation {
+export function validateContactForm(
+  values: ContactFormValues,
+  phoneCountry: CountryCode = DEFAULT_PHONE_COUNTRY,
+): ContactValidation {
   const errors: ContactFieldErrors = {};
 
   const nombre = normalizeWhitespace(values.nombre_cliente);
@@ -140,16 +135,14 @@ export function validateContactForm(values: ContactFormValues): ContactValidatio
     errors.nombre_cliente = `Máximo ${CONTACT_LIMITS.nombre.max} caracteres.`;
   }
 
-  const telefono = normalizePhone(values.telefono_whatsapp);
-  const telDigits = phoneDigits(telefono);
-  if (!telefono || telDigits.length === 0) {
-    errors.telefono_whatsapp = 'Escribe un número de WhatsApp con código de país.';
-  } else if (telDigits.length < CONTACT_LIMITS.telefono.minDigits) {
-    errors.telefono_whatsapp = 'El número parece muy corto: revisa el código de área.';
-  } else if (telDigits.length > CONTACT_LIMITS.telefono.maxDigits) {
-    errors.telefono_whatsapp = 'El número parece muy largo: usa entre 7 y 15 dígitos.';
-  } else if (values.telefono_whatsapp.trim().length > CONTACT_LIMITS.telefono.maxLength) {
+  const telefonoRaw = values.telefono_whatsapp.trim();
+  const telefono = normalizePhone(telefonoRaw, phoneCountry);
+  if (!telefonoRaw) {
+    errors.telefono_whatsapp = 'Escribe tu número de WhatsApp.';
+  } else if (telefonoRaw.length > CONTACT_LIMITS.telefono.maxLength) {
     errors.telefono_whatsapp = 'El número tiene demasiados caracteres.';
+  } else if (!telefono) {
+    errors.telefono_whatsapp = 'Revisa el país y el número de WhatsApp.';
   }
 
   const emailRaw = normalizeWhitespace(values.email);
