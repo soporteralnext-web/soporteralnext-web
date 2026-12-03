@@ -13,7 +13,6 @@ const COVERAGE = [
   'Cúa',
   'Ocumare',
   'Valles del Tuy',
-  'Soporte remoto',
 ] as const;
 
 export function ContactDetails() {
@@ -91,7 +90,9 @@ export function ContactDetails() {
       </div>
 
       <div className="rounded-2xl border border-line bg-ink-900/50 p-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">Cobertura</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+          Cobertura inmediata
+        </p>
         <ul className="mt-2.5 flex flex-wrap gap-1.5">
           {COVERAGE.map((area) => (
             <li
@@ -102,6 +103,15 @@ export function ContactDetails() {
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="rounded-2xl border border-line bg-ink-900/50 p-4">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+          Cobertura total
+        </p>
+        <p className="mt-2.5 text-sm text-mist-strong">
+          A nivel nacional e internacional en modo remoto.
+        </p>
       </div>
     </div>
   );
