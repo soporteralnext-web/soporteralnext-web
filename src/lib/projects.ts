@@ -12,8 +12,6 @@ export interface Project {
   coverAlt: string;
   tags: string[];
   highlights: string[];
-  /** Slug del caso de estudio en /blog (opcional). */
-  caseStudySlug?: string;
 }
 
 /**
@@ -38,7 +36,6 @@ export const PROJECTS: readonly Project[] = [
       'Cierre de caja diario con exportación.',
       'Interfaz liviana para equipos de bajos recursos.',
     ],
-    caseStudySlug: 'sistema-inventario-ventas',
   },
   {
     slug: 'red-cctv-comercio',
@@ -56,7 +53,6 @@ export const PROJECTS: readonly Project[] = [
       'Grabación local de 15 días.',
       'Acceso remoto verificado en dos dispositivos.',
     ],
-    caseStudySlug: 'red-cctv-comercio',
   },
   {
     slug: 'automatizacion-reportes',
@@ -74,7 +70,6 @@ export const PROJECTS: readonly Project[] = [
       'Validación automática de montos y fechas.',
       'Historial consultable de envíos.',
     ],
-    caseStudySlug: 'automatizacion-reportes',
   },
   {
     slug: 'soporte-oficina',
@@ -92,7 +87,6 @@ export const PROJECTS: readonly Project[] = [
       'Respaldos verificados periódicamente.',
       'Guía interna de incidencias frecuentes.',
     ],
-    caseStudySlug: 'soporte-oficina',
   },
   {
     slug: 'sitio-web-seo-local',
@@ -110,7 +104,6 @@ export const PROJECTS: readonly Project[] = [
       'Metadatos y schema.org locales.',
       'Solicitudes centralizadas en base de datos.',
     ],
-    caseStudySlug: 'sitio-web-seo-local',
   },
   {
     slug: 'monitoreo-red',
@@ -128,6 +121,5 @@ export const PROJECTS: readonly Project[] = [
       'Historial de disponibilidad.',
       'Menos tiempo de diagnóstico.',
     ],
-    caseStudySlug: 'monitoreo-red',
   },
 ];

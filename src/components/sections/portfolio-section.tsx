@@ -64,16 +64,6 @@ export function ProjectCard({ project, withDetail }: { project: Project; withDet
           ))}
         </ul>
 
-        {project.caseStudySlug && (
-          <Link
-            href={`/blog/${project.caseStudySlug}`}
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-aqua-300 hover:text-aqua-200 transition-colors"
-            aria-label={`Ver caso de estudio: ${project.title}`}
-          >
-            Ver caso de estudio
-            <ArrowRightIcon className="size-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-          </Link>
-        )}
       </div>
     </article>
   );

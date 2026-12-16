@@ -263,16 +263,3 @@ No verificado por falta de credenciales/acceso en este entorno:
 - **Carga directa:** conserva el directorio `out/` de la versión anterior y vuelve a ejecutar
   `npx wrangler pages deploy out --project-name=ralnext`.
 - Las variables de entorno no se revierten con el código: revísalas si el cambio las incluía.
-
-## Verificación del blog antes de desplegar
-
-Se utiliza npm y `package-lock.json` como instalación reproducible (`npm ci`).
-`npm run check` ejecuta TypeScript, ESLint, la exportación y `scripts/check-export.mjs`.
-La verificación falla si un artículo se exporta como 404, falta su título, hay encabezados
-principales duplicados, las imágenes SVG tienen extensión incorrecta o el sitemap apunta
-a páginas inexistentes. Las URLs del blog se toman del campo `slug` del frontmatter; los
-nombres de archivo pueden conservar sus prefijos de fecha.
-
-Las imágenes del blog son ilustraciones SVG provisionales. Las cifras y testimonios de
-los artículos requieren confirmación editorial del propietario antes de presentarlos
-como resultados verificados. El workflow de GitHub publica únicamente si pasa `npm run check`.
