@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', '.npm-cache/**', '.qa/**', 'next-env.d.ts'],
+    ignores: ['node_modules/**', '.next/**', 'out/**', '.npm-cache/**', '.pnpm-store/**', '.qa/**', 'next-env.d.ts'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

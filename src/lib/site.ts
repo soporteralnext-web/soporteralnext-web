@@ -84,9 +84,8 @@ export const SITE = {
       display: formatWhatsAppDisplay(whatsappDigits),
       isVenezuelan: VENEZUELAN_NUMBER.test(whatsappDigits),
     },
-    /** Correo de ejemplo: cámbialo en este archivo antes de publicar. */
-    email: 'contacto@ralnext.com',
-    emailIsPlaceholder: true,
+    email: 'soporte.ralnext@gmail.com',
+    emailIsPlaceholder: false,
     hours: [
       { days: 'Lunes a viernes', time: '8:00 a 18:00' },
       { days: 'Sábado', time: '8:00 a 12:00' },
@@ -99,6 +98,7 @@ export const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
   { href: '/servicios', label: 'Servicios' },
   { href: '/proyectos', label: 'Proyectos' },
+  { href: '/blog', label: 'Casos de estudio' },
   { href: '/contacto', label: 'Contacto' },
 ] as const;
 

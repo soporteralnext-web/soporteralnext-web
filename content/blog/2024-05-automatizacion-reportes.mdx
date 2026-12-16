@@ -1,0 +1,146 @@
+---
+slug: automatizacion-reportes
+title: "Automatización de reportes de venta: de 2 horas diarias a cero minutos"
+date: "2024-05-18"
+service: "desarrollo-software"
+cover: "/blog/automatizacion/hero.svg"
+coverAlt: "Reporte diario automático en email y dashboard"
+summary: "Un proceso manual propenso a errores ahora se ejecuta solo cada madrugada: consolida ventas, valida montos, genera reporte y lo envía por email. El cierre de mes dejó de depender de una sola persona."
+client: "Distribuidora mayorista · Cúa, Miranda"
+tags: ["Node.js", "Automatización", "API REST", "PostgreSQL", "Cron Jobs"]
+author: "Equipo Ralnext"
+featured: true
+sections:
+  - id: reto
+    type: "challenge"
+    headline: "El ritual diario que nadie quería hacer"
+    background: "/blog/automatizacion/reto-bg.svg"
+    backgroundAlt: "Persona copiando datos entre Excel y sistema"
+    copy: |
+      Cada día a las 6:00 PM, el encargado administrativo dedicaba 90-120 minutos a un ritual: exportar ventas del POS, copiar a Excel maestro, cruzar con facturación, corregir errores de digitación, formatear, enviar por email a gerencia. Si él faltaba, **nadie más sabía hacerlo**. El cierre de mes era una semana de estrés.
+
+      Errores frecuentes: filas duplicadas, fechas mal formateadas, montos con coma vs punto, sucursales omitidas. Cada error = rehacer el reporte.
+
+  - id: proceso
+    type: "process"
+    headline: "Automatizar no es solo 'hacer un script'"
+    steps:
+      - title: "Fase 1: Mapear el proceso real (no el ideal)"
+        image: "/blog/automatizacion/paso-1.svg"
+        imageAlt: "Diagrama de flujo del proceso manual"
+        copy: |
+          Entrevistamos a quien hacía el reporte. Documentamos cada clic, cada decisión, cada "si esto falla hago aquello". Descubrimos 3 fuentes de datos: POS local, API facturación, Excel de gastos operativos. Ninguna hablaba con la otra.
+      - title: "Fase 2: Pipeline de datos con validaciones"
+        image: "/blog/automatizacion/paso-2.svg"
+        imageAlt: "Código del pipeline ETL en VS Code"
+        copy: |
+          Construimos un job Node.js (TypeScript) que corre a las 02:00 AM vía cron en VPS:
+          1. Extrae de las 3 fuentes en paralelo
+          2. Normaliza: fechas ISO, montos decimales, IDs de sucursal
+          3. Valida: cruce de totales POS vs facturación (tolerancia $0.01)
+          4. Consolida: un JSON canónico por día
+          5. Genera: HTML email + PDF adjunto + actualiza dashboard
+          6. Notifica: email a lista + log en Supabase
+      - title: "Fase 3: Manejo de excepciones sin intervención humana"
+        image: "/blog/automatizacion/paso-3.svg"
+        imageAlt: "Dashboard de monitoreo de jobs"
+        copy: |
+          Si una fuente falla: reintenta 3x con backoff exponencial. Si persiste: alerta a Slack/email del equipo técnico + marca reporte como "parcial" con detalle del gap. Nunca falla en silencio. Dashboard interno muestra estado de cada ejecución (éxito, parcial, fallo) con logs expandibles.
+      - title: "Fase 4: Paraleleo y validación humana 2 semanas"
+        image: "/blog/automatizacion/paso-4.svg"
+        imageAlt: "Comparativa reporte manual vs automático"
+        copy: |
+          Corrimos ambos en paralelo 14 días. El encargado validaba cada reporte automático contra el manual. Hallamos 2 edge cases: devoluciones en POS vs facturación, y notas de crédito tardías. Ajustamos lógica. Día 15: apagamos el manual.
+
+  - id: resultado
+    type: "results"
+    headline: "El tiempo recuperado no tiene precio"
+    metrics:
+      - label: "Tiempo humano/día"
+        value: "0 min"
+        suffix: " (era 90-120)"
+      - label: "Errores de digitación"
+        value: "100%"
+        prefix: "-"
+      - label: "Disponibilidad reporte"
+        value: "06:00 AM"
+        suffix: " (antes 8:00 PM)"
+      - label: "Dependencia de persona clave"
+        value: "Eliminada"
+    testimonial:
+      quote: "La primera vez que vi el reporte en mi correo a las 6 AM sin haber movido un dedo, entendí que esto era otra liga. El cierre de mes ahora es solo revisar, no construir."
+      author: "Ana G."
+      role: "Gerente Administrativa"
+    gallery:
+      - "/blog/automatizacion/final-1.svg"
+      - "/blog/automatizacion/final-2.svg"
+      - "/blog/automatizacion/final-3.svg"
+    galleryAlt:
+      - "Email automático con reporte diario embebido"
+      - "Dashboard de monitoreo de ejecuciones"
+      - "PDF de reporte con gráficos de ventas por sucursal"
+---
+
+## La trampa del "es solo copiar y pegar"
+
+Lo que parece trivial **hecho a mano** se vuelve crítico cuando:
+- Lo hace alguien distinto cada vez
+- Hay 3+ fuentes de datos que no coinciden
+- Un error significa rehacer todo
+- La persona clave se enferma o se va
+
+**Automatizar no es reemplazar humanos. Es quitarles la parte robot para que hagan la parte humana: analizar, decidir, mejorar.**
+
+## Arquitectura del pipeline
+
+```typescript
+// jobs/daily-sales-report.ts
+export async function generateDailyReport(date: Date) {
+  const [posData, invoiceData, expenseData] = await Promise.all([
+    fetchPOSData(date),
+    fetchInvoiceAPI(date),
+    fetchExpenseSheet(date),
+  ]);
+
+  const normalized = normalizeAll({ posData, invoiceData, expenseData });
+  const validated = validateCrossTotals(normalized); // lanza si > $0.01 diff
+  const consolidated = consolidate(validated);
+
+  await Promise.all([
+    sendEmailReport(consolidated),
+    updateDashboard(consolidated),
+    logExecution({ date, status: 'success', records: consolidated.length }),
+  ]);
+}
+```
+
+**Claves de robustez**:
+- **Idempotencia**: volver a correr el job mismo día = mismo resultado
+- **Observabilidad**: cada paso logueado con correlation ID
+- **Feature flags**: activar/desactivar fuentes sin deploy
+- **Backfill**: comando CLI para regenerar rango histórico
+
+## Lo que cambió en la organización
+
+| Antes | Después |
+|-------|---------|
+| 1 persona × 2h/día = 40h/mes | 0h humanas |
+| Reporte listo 8 PM | Reporte en inbox 6 AM |
+| "¿Quién hace el reporte hoy?" | Nadie lo pregunta |
+| Cierre de mes: 1 semana estrés | Cierre de mes: 1 día revisión |
+| Conocimiento tribal | Código documentado y versionado |
+
+## El efecto secundario inesperado
+
+Al tener datos **consistentes y diarios** en un dashboard, gerencia empezó a hacer preguntas nuevas:
+- "¿Por qué sucursal X vende 30% menos los martes?"
+- "¿Este proveedor siempre factura tarde?"
+- "¿Podemos predecir stock necesario la semana próxima?"
+
+**La automatización no solo ahorró tiempo. Generó inteligencia de negocio.**
+
+---
+
+### ¿Tienes procesos que "alguien hace a mano todos los días"?
+
+Ese es tu próximo proyecto de automatización. No importa si es reportes, migraciones, notificaciones, sincronizaciones. **Si se repite, se puede automatizar**. Hablemos y lo mapeamos juntos.

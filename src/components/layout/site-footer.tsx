@@ -65,6 +65,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="text-mist-strong transition hover:text-aqua-300">
+                  Casos de estudio
+                </Link>
+              </li>
+              <li>
                 <Link href="/contacto" className="text-mist-strong transition hover:text-aqua-300">
                   Contacto
                 </Link>

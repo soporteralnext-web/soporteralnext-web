@@ -1,0 +1,127 @@
+---
+slug: red-cctv-comercio
+title: "Red segmentada y CCTV IP: seguridad real para local comercial"
+date: "2024-04-22"
+service: "seguridad-electronica"
+cover: "/blog/red-cctv/hero.svg"
+coverAlt: "Cámara IP instalada en fachada de local comercial"
+summary: "Ocho cámaras IP, red aislada, grabación de 15 días y acceso remoto verificado: cómo un comercio blindó su operación sin complicar la red de atención al público."
+client: "Local comercial · Santa Teresa del Tuy, Miranda"
+tags: ["CCTV IP", "Redes VLAN", "NVR", "Acceso remoto", "Cableado estructurado"]
+author: "Equipo Ralnext"
+featured: true
+sections:
+  - id: reto
+    type: "challenge"
+    headline: "Seguridad sin romper la operación"
+    background: "/blog/red-cctv/reto-bg.svg"
+    backgroundAlt: "Local comercial sin cámaras, cables expuestos"
+    copy: |
+      El dueño quería cámaras. Pero la red existente ya estaba al límite: POS, WiFi clientes, oficina, todo en la misma VLAN. Agregar 8 cámaras IP sin segmentar era invitar a problemas: ancho de banda saturado, superficie de ataque ampliada, y si fallaba la red, se caían las ventas y la seguridad a la vez.
+
+      Además, el local tenía dos plantas y un patio trasero. Cobertura real significaba canalización por techo, fachada y zócalos —sin quedar a la vista ni romper la estética.
+
+  - id: proceso
+    type: "process"
+    headline: "Diseño antes que instalación"
+    steps:
+      - title: "Día 1: Levantamiento topográfico de red"
+        image: "/blog/red-cctv/paso-1.svg"
+        imageAlt: "Plano del local con puntos de cámara marcados"
+        copy: |
+          Medimos distancias, ángulos de visión, puntos de luz, recorridos de cableado. Definimos 8 posiciones: 4 interiores (caja, pasillos, bodega), 4 exteriores (fachada, lateral, patio, techo). Cada cámara con overlapping de 30° para eliminar puntos ciegos.
+      - title: "Día 2: Arquitectura de red segmentada"
+        image: "/blog/red-cctv/paso-2.svg"
+        imageAlt: "Diagrama de VLANs en pizarra"
+        copy: |
+          Diseñamos 3 VLANs aisladas: VLAN 10 - POS y oficina (crítica), VLAN 20 - WiFi clientes (invitados), VLAN 30 - Cámaras y NVR (seguridad). Switch manageable con QoS: prioridad alta a POS, media a cámaras, baja a invitados. Firewall bloquea tráfico entre VLANs salvo gestión NVR.
+      - title: "Días 3-5: Cableado e instalación limpia"
+        image: "/blog/red-cctv/paso-3.svg"
+        imageAlt: "Canalización ordenada en bandeja metálica"
+        copy: |
+          UTP Cat6 en bandeja metálica pintada color muro. Cámaras PoE+ (un solo cable datos+energía). NVR en rack cerrado con UPS dedicado. Etiquetado en ambos extremos, certificación Fluke, planos as-built entregados en PDF y DWG.
+      - title: "Día 6: Configuración, pruebas y entrega"
+        image: "/blog/red-cctv/paso-4.svg"
+        imageAlt: "App móvil mostrando 8 cámaras en vivo"
+        copy: |
+          Grabación continua + motion detection en zonas críticas. Retención 15 días (2 TB). Acceso remoto vía app oficial (iOS/Android) y web. Probamos en 4 dispositivos del dueño y encargado. Capacitación: reproducción, exportación de clips, alertas push.
+
+  - id: resultado
+    type: "results"
+    headline: "Seguridad que se usa, no que decora"
+    metrics:
+      - label: "Cobertura real del perímetro"
+        value: "100%"
+      - label: "Días de grabación continua"
+        value: "15"
+      - label: "Latencia acceso remoto"
+        value: "<2 seg"
+      - label: "Incidentes resueltos con footage"
+        value: "3 en 60 días"
+    testimonial:
+      quote: "La primera semana ya sirvió: un cliente dijo que le faltaba el vuelto, revisamos la cámara de caja en 30 segundos. Se resolvió solo."
+      author: "Miguel T."
+      role: "Encargado del local"
+    gallery:
+      - "/blog/red-cctv/final-1.svg"
+      - "/blog/red-cctv/final-2.svg"
+      - "/blog/red-cctv/final-3.svg"
+    galleryAlt:
+      - "Vista en mosaico 8 cámaras en app móvil"
+      - "NVR en rack con UPS y etiquetado"
+      - "Cámara exterior con visión nocturna activada"
+---
+
+## La trampa del "solo cámaras"
+
+Muchos proveedores instalan cámaras y se van. Pero **cámaras en una red mal diseñada son un riesgo**: consumen ancho de banda, son vectores de ataque, y si el NVR falla, no hay grabación.
+
+Este proyecto empezó diciendo **"primero la red, luego las cámaras"**.
+
+## Segmentación: la diferencia entre tener cámaras y tener seguridad
+
+```
+┌─────────────────────────────────────┐
+│         Switch Manageable           │
+│  ┌─────────┐ ┌─────────┐ ┌────────┐ │
+│  │ VLAN 10 │ │ VLAN 20 │ │ VLAN30 │ │
+│  │  POS/   │ │ WiFi    │ │  CCTV  │ │
+│  │ Oficina │ │ Clientes│ │  NVR   │ │
+│  └────┬────┘ └────┬────┘ └────┬───┘ │
+│       │           │           │     │
+│   PRIORIDAD    AISLADA      PRIORIDAD │
+│     ALTA       TOTAL        MEDIA    │
+└───────│───────────│───────────│───────┘
+        │           │           │
+   ┌────┴────┐ ┌────┴────┐ ┌────┴────┐
+   │  POS    │ │  APs    │ │ 8x IP   │
+   │  PC Of. │ │  Guest  │ │  Cameras│
+   └─────────┘ └─────────┘ └─────────┘
+```
+
+**Resultado**: Si el WiFi clientes se satura, el POS sigue volando. Si alguien hackea una cámara, no llega a la base de datos de ventas. Si el NVR se reinicia, las cámaras siguen grabando en buffer local.
+
+## Detalles que marcan la diferencia
+
+| Detalle | Estándar bajo | Lo que hicimos |
+|---------|---------------|----------------|
+| Cableado | Por techo suelto | Bandeja metálica, pintada, certificada |
+| Alimentación | Transformadores sueltos | PoE+ centralizado en switch |
+| Grabación | Solo movimiento | Continua + eventos marcados |
+| Acceso remoto | DDNS inestable | P2P nativo del fabricante + app oficial |
+| Entrega | "Ya funciona" | Planos as-built, credenciales, capacitación |
+
+## 60 días después
+
+Tres incidentes resueltos con footage:
+1. **Reclamo de vuelto** → cámara de caja, 30 seg, resuelto
+2. **Daño en fachada** → cámara exterior, identificado responsable
+3. **Entrada fora de horario** → alerta push al encargado, policía avisada a tiempo
+
+El sistema **se pagó solo en el primer incidente**.
+
+---
+
+### ¿Tu local tiene ojos donde los necesita?
+
+No vendemos "kits de cámaras". Diseñamos **cobertura real, red segura, grabación confiable, acceso que funciona**. Visita técnica sin compromiso en Charallave y Valles del Tuy.

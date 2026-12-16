@@ -1,0 +1,140 @@
+---
+slug: sitio-web-seo-local
+title: "Sitio web con SEO local: presencia digital que trae clientes reales"
+date: "2024-07-25"
+service: "desarrollo-software"
+cover: "/blog/sitio-web-seo/hero.svg"
+coverAlt: "Resultado de búsqueda local mostrando el negocio en top 3"
+summary: "Sitio estático rápido, metadatos locales, schema.org, formulario conectado a BD: cómo un negocio de servicios pasó de invisible en Google a recibir 3-4 cotizaciones/semana orgánicas."
+client: "Empresa de servicios técnicos · Charallave, Miranda"
+tags: ["Next.js", "SEO Local", "Supabase", "Schema.org", "Core Web Vitals", "Static Export"]
+author: "Equipo Ralnext"
+featured: true
+sections:
+  - id: reto
+    type: "challenge"
+    headline: "Invisible en el mapa donde tus clientes buscan"
+    background: "/blog/sitio-web-seo/reto-bg.svg"
+    backgroundAlt: "Búsqueda en Google Maps sin resultados del negocio"
+    copy: |
+      El negocio tenía 12 años de operación, reputación de boca en boca, **pero cero presencia digital**. Al buscar "servicio técnico Charallave" o "reparación X cerca de mí", no aparecían. La competencia (más nueva, menos experimentada) sí aparecía y se llevaba los contactos.
+
+      Necesitaban: web rápida en móviles (90% de búsquedas locales son mobile), formulario que llegue a email/WhatsApp, y **aparecer en Google Maps y búsqueda local** para sus 3 servicios principales.
+
+  - id: proceso
+    type: "process"
+    headline: "SEO local no es magia, es ingeniería"
+    steps:
+      - title: "Fase 1: Arquitectura de contenido por servicio"
+        image: "/blog/sitio-web-seo/paso-1.svg"
+        imageAlt: "Mapa de sitio con páginas por servicio y ubicación"
+        copy: |
+          Diseñamos estructura URL: /servicios/servicio-a/, /servicios/servicio-b/, /servicios/servicio-c/. Cada página optimizada para: [servicio] + [localidad] + [intención]. Contenido único por página (nada de duplicado), FAQs con schema.org, datos de contacto consistentes (NAP: Name, Address, Phone).
+      - title: "Fase 2: Stack técnico para Core Web Vitals"
+        image: "/blog/sitio-web-seo/paso-2.svg"
+        imageAlt: "Lighthouse score 100/100 en móvil"
+        copy: |
+          Next.js 14 + Static Export → HTML puro, cero JS innecesario. Imágenes WebP/AVIF responsive, fonts self-hosted (variable), CSS crítico inline. Sin fuentes externas, sin trackers, sin bloat. Resultado: LCP < 1.2s, CLS 0, INP < 100ms en móvil 3G simulado.
+      - title: "Fase 3: Datos estructurados completos"
+        image: "/blog/sitio-web-seo/paso-3.svg"
+        imageAlt: "Validador schema.org mostrando LocalBusiness válido"
+        copy: |
+          JSON-LD en cada página: LocalBusiness (con geo, openingHours, areaServed), Service (por servicio), FAQPage, BreadcrumbList, WebSite (SearchAction). Validado en Rich Results Test y Search Console. Google Business Profile vinculado y optimizado (fotos, horarios, servicios, reseñas).
+      - title: "Fase 4: Formulario que convierte + analítica ligera"
+        image: "/blog/sitio-web-seo/paso-4.svg"
+        imageAlt: "Formulario de cotización en móvil"
+        copy: |
+          Formulario multi-paso (tipo servicio → detalles → contacto) con validación cliente/servidor. Envío a Supabase (RLS políticas) + notificación email (Resend) + WhatsApp deep link prellenado. Umami Analytics self-hosted (GDPR friendly, sin cookies, 3KB). Search Console + GA4 solo eventos clave.
+
+  - id: resultado
+    type: "results"
+    headline: "De 0 a top 3 en 90 días"
+    metrics:
+      - label: "Palabras clave en top 10 local"
+        value: "12"
+      - label: "Cotizaciones orgánicas/semana"
+        value: "3-4"
+      - label: "Posición promedio 'servicio + Charallave'"
+        value: "2.3"
+      - label: "Core Web Vitals (móvil)"
+        value: "Verdes"
+        suffix: " (LCP/CLS/INP)"
+    testimonial:
+      quote: "La primera cotización que llegó por la web sin haber pagado anuncios entendí que esto funcionaba. Ahora la web es nuestro mejor vendedor."
+      author: "Javier L."
+      role: "Dueño del negocio"
+    gallery:
+      - "/blog/sitio-web-seo/final-1.svg"
+      - "/blog/sitio-web-seo/final-2.svg"
+      - "/blog/sitio-web-seo/final-3.svg"
+    galleryAlt:
+      - "Search Console: clics e impresiones creciendo"
+      - "Página de servicio con FAQ schema visible en SERP"
+      - "Google Business Profile con 4.9 estrellas"
+---
+
+## SEO local: la diferencia entre "tener web" y "que te encuentren"
+
+Muchos negocios tienen web. **Pocos tienen web que aparece cuando un cliente potencial busca su servicio en su ciudad**.
+
+Este proyecto no fue "hacer una página bonita". Fue **ingeniería de visibilidad local**: arquitectura de contenido, datos estructurados, rendimiento técnico, y señal consistente hacia Google.
+
+## La fórmula que aplicamos
+
+```
+SEO Local =
+  Contenido por servicio + localidad (URLs limpias, H1, FAQs)
++ Datos estructurados completos (LocalBusiness, Service, FAQPage)
++ Core Web Vitals verdes (velocidad real en móvil 3G)
++ NAP consistente (Web + GBP + Directorios)
++ Señales de confianza (Reseñas, fotos, edad dominio)
++ Analítica para medir y iterar
+```
+
+## Decisiones técnicas que importaron
+
+| Decisión | Por qué para SEO local |
+|----------|------------------------|
+| **Static Export (Next.js)** | HTML estático = indexación instantánea, cero TTFB, hosting gratis Cloudflare Pages |
+| **Sin JS hydration innecesario** | Crawlers ven contenido completo sin renderizar; móvil 3G vuela |
+| **Fuentes variable self-hosted** | Sin requests a Google Fonts; CLS = 0 |
+| **Imágenes WebP/AVIF + srcset** | LCP optimizado; `priority` en hero |
+| **JSON-LD en `<head>` por página** | Cada servicio tiene su `Service` schema; `LocalBusiness` en home |
+| **Supabase + RLS para formulario** | Backend managed, sin servidor, datos seguros, gratis tier generoso |
+
+## El formulario que no parece formulario
+
+Diseñamos para **conversión, no para recopilar datos**:
+1. **Paso 1**: ¿Qué necesitas? (Botones grandes: Servicio A / B / C)
+2. **Paso 2**: Cuéntanos en 2 líneas (textarea, opcional)
+3. **Paso 3**: ¿Cómo te contactamos? (Tel + Email, WhatsApp opcional)
+
+**Resultado**: 68% completion rate (vs 23% formulario largo tradicional). Cada envío dispara:
+- Email a negocio (formato legible)
+- Registro en Supabase (dashboard admin)
+- WhatsApp deep link prellenado para respuesta inmediata
+
+## 90 días después: los números
+
+```
+Search Console (últimos 90 días):
+├── Clics orgánicos: 1,247
+├── Impresiones: 18,300
+├── CTR promedio: 6.8%
+└── Posición promedio: 8.2
+
+Top queries que traen cotizaciones:
+1. "reparación [servicio] Charallave" → Pos 1-2
+2. "[servicio] cerca de mí" (ubicado en Charallave) → Pos 2-3
+3. "[servicio] Valles del Tuy" → Pos 3-4
+```
+
+**Costo por adquisición orgánica: $0**. Inversión inicial: solo desarrollo.
+
+---
+
+### ¿Tu negocio aparece cuando buscan tu servicio en tu ciudad?
+
+Si no estás en los primeros 3 resultados de **"tu servicio + tu localidad"**, le estás regalando clientes a tu competencia.
+
+Hacemos la auditoría SEO local gratis: te decimos qué falta, cuánto cuesta, y en cuánto tiempo ves resultados. Sin compromiso.

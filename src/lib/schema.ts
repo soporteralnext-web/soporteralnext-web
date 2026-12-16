@@ -155,3 +155,72 @@ export function breadcrumbSchema(items: ReadonlyArray<{ name: string; path: stri
     })),
   };
 }
+
+export function blogSchema(input: {
+  title: string;
+  description: string;
+  url: string;
+  posts: Array<{ title: string; url: string; datePublished: string; author: string; image: string }>;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: input.title,
+    description: input.description,
+    url: input.url,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/icon.svg` },
+    },
+    blogPosts: input.posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: post.url,
+      datePublished: post.datePublished,
+      author: { '@type': 'Person', name: post.author },
+      image: post.image,
+      publisher: { '@type': 'Organization', name: SITE.name },
+    })),
+  };
+}
+
+export function blogPostSchema(input: {
+  title: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+  author: string;
+  publisher: string;
+  image: string;
+  imageAlt: string;
+  section: string;
+  tags: string[];
+  readingTime: string;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: input.title,
+    description: input.description,
+    url: input.url,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    author: { '@type': 'Person', name: input.author },
+    publisher: {
+      '@type': 'Organization',
+      name: input.publisher,
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/icon.svg` },
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: input.image,
+      caption: input.imageAlt,
+    },
+    articleSection: input.section,
+    keywords: input.tags.join(', '),
+    timeRequired: input.readingTime,
+    inLanguage: 'es-VE',
+  };
+}

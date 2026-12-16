@@ -162,7 +162,7 @@ supabase/migrations/      SQL de tabla, restricciones y RLS
 | Logotipo | `public/brand/` (marca y lockup) + `src/components/brand/logo.tsx` |
 | Imagen social e iconos | `python scripts/generate-og.py` (Pillow; usa la marca oficial) |
 
-El correo `contacto@ralnext.com` es un **valor de ejemplo**: cámbialo antes de publicar.
+Correo de contacto confirmado: `soporte.ralnext@gmail.com`.
 
 ## 7. Scripts
 
@@ -240,7 +240,7 @@ No verificado por falta de credenciales/acceso en este entorno:
 
 1. **Configurar la clave publicable de Supabase** en `.env.local` y en Cloudflare Pages. Sin
    ella, el formulario solo ofrece WhatsApp.
-2. **Confirmar el correo de contacto**: `contacto@ralnext.com` es un valor de ejemplo.
+2. **Correo de contacto confirmado**: `soporte.ralnext@gmail.com`.
 3. **Sustituir los casos del portafolio** por proyectos reales autorizados; hoy son casos
    representativos de cada línea de servicio.
 4. **Anti-spam limitado**: el formulario incluye honeypot y restricciones en la base, pero no
@@ -263,3 +263,16 @@ No verificado por falta de credenciales/acceso en este entorno:
 - **Carga directa:** conserva el directorio `out/` de la versión anterior y vuelve a ejecutar
   `npx wrangler pages deploy out --project-name=ralnext`.
 - Las variables de entorno no se revierten con el código: revísalas si el cambio las incluía.
+
+## Verificación del blog antes de desplegar
+
+Se utiliza npm y `package-lock.json` como instalación reproducible (`npm ci`).
+`npm run check` ejecuta TypeScript, ESLint, la exportación y `scripts/check-export.mjs`.
+La verificación falla si un artículo se exporta como 404, falta su título, hay encabezados
+principales duplicados, las imágenes SVG tienen extensión incorrecta o el sitemap apunta
+a páginas inexistentes. Las URLs del blog se toman del campo `slug` del frontmatter; los
+nombres de archivo pueden conservar sus prefijos de fecha.
+
+Las imágenes del blog son ilustraciones SVG provisionales. Las cifras y testimonios de
+los artículos requieren confirmación editorial del propietario antes de presentarlos
+como resultados verificados. El workflow de GitHub publica únicamente si pasa `npm run check`.

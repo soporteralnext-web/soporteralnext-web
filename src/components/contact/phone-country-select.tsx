@@ -1,15 +1,7 @@
-import { getCountries, getCountryCallingCode, type CountryCode } from 'libphonenumber-js/min';
+import { getCountryCallingCode, type CountryCode } from 'libphonenumber-js/min';
+import { PHONE_COUNTRIES as countries } from '@/lib/phone-countries';
 
 import { VenezuelaFlag } from '@/components/contact/whatsapp-number';
-
-const regionNames = new Intl.DisplayNames('es', { type: 'region' });
-const countries = getCountries()
-  .map((code) => ({
-    code,
-    name: regionNames.of(code) ?? code,
-    prefix: `+${getCountryCallingCode(code)}`,
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 
 export function PhoneCountrySelect({
   country,

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Space_Grotesk } from 'next/font/google';
 
 import './globals.css';
 
@@ -7,6 +8,13 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { JsonLd } from '@/components/seo/json-ld';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { SITE } from '@/lib/site';
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -68,7 +76,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={SITE.lang}>
+    <html lang={SITE.lang} className={spaceGrotesk.variable}>
       <body className="min-h-dvh bg-ink-950 font-sans text-cloud antialiased">
         <a
           href="#contenido"

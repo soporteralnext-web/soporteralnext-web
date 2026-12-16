@@ -1,0 +1,124 @@
+---
+slug: soporte-oficina
+title: "Soporte TI para oficina: de reactivo a preventivo en 30 días"
+date: "2024-06-10"
+service: "soporte-ti"
+cover: "/blog/soporte-oficina/hero.svg"
+coverAlt: "Técnico revisando rack de red ordenado y etiquetado"
+summary: "Inventario completo, plan de respaldos, red estandarizada y guía de incidencias: cómo una oficina administrativa dejó de apagar incendios y empezó a prevenirlos."
+client: "Oficina administrativa · Ocumare del Tuy, Miranda"
+tags: ["Soporte TI", "Respaldos", "Windows", "Redes LAN", "Documentación", "Monitoreo"]
+author: "Equipo Ralnext"
+featured: false
+sections:
+  - id: reto
+    type: "challenge"
+    headline: "TI como caja negra: nadie sabe qué hay, ni si funciona"
+    background: "/blog/soporte-oficina/reto-bg.svg"
+    backgroundAlt: "Rack desordenado con cables sueltos"
+    copy: |
+      15 puestos de trabajo, 1 servidor de archivos, 1 impresora de red, WiFi "que a veces no llega". Sin inventario, sin respaldos verificados, sin documentación. Cuando fallaba algo, llamaban al "técnico de siempre" que venía, arreglaba lo inmediato, y se iba sin dejar rastro.
+
+      Resultado: **misma falla repetida 3 veces en 6 meses**. Pérdida de 4 horas de trabajo por incidente. El servidor de archivos tenía un disco con SMART crítico —nadie lo sabía.
+
+  - id: proceso
+    type: "process"
+    headline: "Orden metódico, no magia"
+    steps:
+      - title: "Semana 1: Inventario físico y lógico completo"
+        image: "/blog/soporte-oficina/paso-1.svg"
+        imageAlt: "Hoja de inventario con equipos etiquetados"
+        copy: |
+          Recorrimos cada puesto: PC, monitor, periféricos, software instalado, licencias, usuario asignado. Escaneamos red: IPs, dispositivos, puertos abiertos. Servidor: discos, RAID, servicios, respaldos (inexistentes). Entregamos inventario en Notion + CSV: 47 activos identificados.
+      - title: "Semana 2: Plan de respaldos 3-2-1 real"
+        image: "/blog/soporte-oficina/paso-2.svg"
+        imageAlt: "Configuración de Veeam/Backup en servidor"
+        copy: |
+          Implementamos: Backup diario incremental (Veeam Agent) → NAS local (retención 30 días) → Wasabi S3 (retención 1 año, inmutable). Prueba de restauración semanal automatizada con reporte por email. Documentamos procedimiento de recuperación ante desastre (RPO 24h, RTO 4h).
+      - title: "Semana 3: Estandarización y hardening"
+        image: "/blog/soporte-oficina/paso-3.svg"
+        imageAlt: "Políticas de grupo en Active Directory"
+        copy: |
+          Imagen base Windows 11 Pro: drivers, Office, antivirus (Defender gestionado), VPN, herramientas internas. Despliegue via USB + Autounattend.xml. GPOs: bloqueo USB masivo, contraseñas complejas, actualizaciones WSUS, firewall perfil dominio. 15 equipos reimagenados en 2 días.
+      - title: "Semana 4: Monitoreo + Guía de incidencias"
+        image: "/blog/soporte-oficina/paso-4.svg"
+        imageAlt: "Dashboard Uptime Kuma con alertas"
+        copy: |
+          Uptime Kuma en VPS: ping a gateway, DNS, servidor archivos, internet, backup job. Alertas Telegram/Email a encargado. Guía de incidencias frecuentes (Notion): "Impresora no imprime → pasos 1-2-3", "WiFi lento → canal 1/6/11", "Lento al abrir archivos → revisar sync OneDrive". Capacitación 1h al equipo.
+
+  - id: resultado
+    type: "results"
+    headline: "De 'llamar al técnico' a 'revisar el dashboard'"
+    metrics:
+      - label: "Incidencias críticas/mes"
+        value: "0"
+        suffix: " (era 3-4)"
+      - label: "Tiempo respuesta promedio"
+        value: "<15 min"
+        suffix: " (era 2-4h)"
+      - label: "Respaldos verificados"
+        value: "100%"
+        suffix: " (semana a semana)"
+      - label: "Equipos estandarizados"
+        value: "15/15"
+    testimonial:
+      quote: "Antes TI era un dolor de cabeza. Ahora reviso el dashboard en el celular y sé que todo está verde. Cuando hay algo, ya tengo la guía de primeros pasos."
+      author: "Roberto M."
+      role: "Gerente General"
+    gallery:
+      - "/blog/soporte-oficina/final-1.svg"
+      - "/blog/soporte-oficina/final-2.svg"
+      - "/blog/soporte-oficina/final-3.svg"
+    galleryAlt:
+      - "Rack ordenado, etiquetado, con UPS"
+      - "Dashboard Uptime Kuma todo verde"
+      - "Guía de incidencias en Notion"
+---
+
+## El costo invisible del "soporte reactivo"
+
+Cada vez que falla algo y **nadie sabe por qué ni cómo arreglarlo rápido**, la organización paga:
+- Horas de productividad perdida
+- Estrés del equipo
+- Dependencia de una persona externa
+- Riesgo de pérdida de datos real
+
+Este proyecto no fue "arreglar computadoras". Fue **construir una capa de infraestructura confiable** sobre la que la oficina pueda operar sin pensar en TI.
+
+## Los 4 pilares que implementamos
+
+### 1. Inventario = Visibilidad
+> "No puedes gestionar lo que no conoces"
+
+Cada activo tiene: etiqueta física, ficha digital, responsable, ciclo de vida. Sabemos cuándo vence licencia, cuándo renovar hardware, qué software tiene cada puesto.
+
+### 2. Respaldos = Tranquilidad
+Regla **3-2-1** aplicada sin excusas:
+- **3** copias de datos
+- **2** medios distintos (NAS + Cloud)
+- **1** fuera de sitio (Wasabi, inmutable contra ransomware)
+
+**Prueba de restauración semanal automatizada**. Si falla, nos enteramos antes de que haga falta.
+
+### 3. Estandarización = Velocidad
+Imagen base + GPOs = **nuevo puesto listo en 30 min**, no 4 horas. Actualizaciones controladas, sin sorpresas. Seguridad baseline en todos los equipos.
+
+### 4. Monitoreo + Documentación = Autonomía
+El dashboard **Uptime Kuma** muestra estado real en tiempo real. La guía de incidencias permite al equipo resolver lo común **sin llamarnos**. Nosotros entramos solo en lo complejo.
+
+## El cambio cultural
+
+| Métrica | Antes | Después |
+|---------|-------|---------|
+| "¿Quién arregla esto?" | Todos miran al techo | "Revisa la guía, paso 2" |
+| "¿Tenemos backup de ayer?" | "Creo que sí..." | "Sí, verificado ayer 2:00 AM" |
+| "Se cayó internet" | Pánico | Alerta en celular, ya estamos viendo |
+| Onboarding nuevo empleado | 1 día configurando | 30 min entrega de equipo listo |
+
+---
+
+### ¿Tu oficina tiene TI o tiene "alguien que arregla"?
+
+La diferencia se ve en el **primer incidente**. Si no tienes inventario, respaldos probados, y guías de resolución: **estás a una falla de parar la operación**.
+
+Hacemos la visita, el diagnóstico, y la propuesta por escrito. Sin sorpresas.

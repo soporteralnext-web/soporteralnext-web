@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 .npm-cache/
+.pnpm-store/
 *.log
 .env
 .env.local
