@@ -133,8 +133,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line/70 pt-6 text-xs text-mist sm:flex-row sm:items-center sm:justify-between">
           <p className="min-w-0">
-            © {year} {SITE.name} · {SITE.alias}. Hecho en {SITE.location.locality},{' '}
-            {SITE.location.countryName}.
+            © {year} {SITE.name} · Software {'</>'} y Soluciones Tecnológicas. Hecho en Venezuela.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/privacidad" className="transition hover:text-cloud">
